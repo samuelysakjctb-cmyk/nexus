@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS // IP SCANNER</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { background: #000; color: #f472b6; font-family: sans-serif; }
+        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px); border: 1px solid rgba(244, 114, 182, 0.1); }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-6">
+
+    <div class="glass max-w-md w-full rounded-[2.5rem] p-10 text-center space-y-8">
+        <div class="w-20 h-20 bg-pink-500/10 rounded-3xl flex items-center justify-center mx-auto animate-pulse">
+            <i data-lucide="shield-alert" size="40"></i>
+        </div>
+        
+        <div class="space-y-2">
+            <h1 class="text-2xl font-black uppercase tracking-tighter text-white">Digital <span class="text-pink-500">Footprint</span></h1>
+            <p class="text-[10px] font-bold text-slate-500 uppercase tracking-[0.4em]">Nexus Security Protocol</p>
+        </div>
+
+        <div id="loader" class="py-10">
+            <div class="w-6 h-6 border-2 border-pink-500 border-t-transparent rounded-full animate-spin mx-auto"></div>
+            <p class="text-[9px] mt-4 uppercase tracking-widest opacity-50">Interceptando dados...</p>
+        </div>
+
+        <div id="info" class="hidden space-y-6 animate-in fade-in zoom-in duration-500">
+            <div class="bg-black/50 p-6 rounded-2xl border border-pink-500/20">
+                <p class="text-[9px] uppercase tracking-widest text-slate-500 mb-2">O teu endereço IP:</p>
+                <h2 id="ip-address" class="text-3xl font-mono font-bold text-white tracking-tight">0.0.0.0</h2>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-4 text-left">
+                <div class="glass p-4 rounded-xl">
+                    <p class="text-[8px] uppercase text-slate-500">Cidade</p>
+                    <p id="city" class="text-xs font-bold text-white italic">---</p>
+                </div>
+                <div class="glass p-4 rounded-xl">
+                    <p class="text-[8px] uppercase text-slate-500">Operadora</p>
+                    <p id="isp" class="text-xs font-bold text-white italic">---</p>
+                </div>
+            </div>
+        </div>
+
+        <p class="text-[8px] text-slate-600 uppercase tracking-widest">Os seus dados são visíveis para qualquer site que visite.</p>
+    </div>
+
+    <script>
+        async function getIP() {
+            try {
+                // Usando uma API gratuita e rápida para pegar o IP e localização
+                const response = await fetch('https://ipapi.co/json/');
+                const data = await response.json();
+
+                document.getElementById('ip-address').innerText = data.ip;
+                document.getElementById('city').innerText = data.city + ", " + data.country_code;
+                document.getElementById('isp').innerText = data.org;
+
+                document.getElementById('loader').classList.add('hidden');
+                document.getElementById('info').classList.remove('hidden');
+            } catch (error) {
+                console.error("Erro ao rastrear:", error);
+            }
+        }
+
+        getIP();
+        lucide.createIcons();
+    </script>
+</body>
+</html>
